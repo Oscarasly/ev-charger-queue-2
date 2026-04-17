@@ -11,8 +11,8 @@ const CLAIM_WINDOW_MS = 15 * 60 * 1000;
 const MAX_BOOKING_HOURS = 4;
 const DATA_FILE = path.join(__dirname, "data.json");
 const CHARGERS = [
-  { id: "charger-1", name: "Charger 1", location: "P1 — Spot A3" },
-  { id: "charger-2", name: "Charger 2", location: "P1 — Spot A4" },
+  { id: "charger-1", name: "Charger 1", location: " " },
+  { id: "charger-2", name: "Charger 2", location: " " },
 ];
 
 // ─── Data Persistence ────────────────────────────────────────────────────
