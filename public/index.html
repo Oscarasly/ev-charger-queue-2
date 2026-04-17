@@ -19,39 +19,23 @@
       --red: #ef4444; --red-dim: rgba(239,68,68,0.15);
       --amber: #f59e0b; --amber-dim: rgba(245,158,11,0.15);
       --blue: #3b82f6; --blue-dim: rgba(59,130,246,0.15);
+      --purple: #8b5cf6; --purple-dim: rgba(139,92,246,0.15);
     }
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      color: var(--text);
-      min-height: 100vh;
-      min-height: 100dvh;
-      -webkit-font-smoothing: antialiased;
-    }
-    input { font-family: inherit; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); color: var(--text); min-height: 100vh; min-height: 100dvh; -webkit-font-smoothing: antialiased; }
+    input, select { font-family: inherit; }
     button { font-family: inherit; cursor: pointer; border: none; }
     .app { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; }
 
-    /* ── Toast ── */
-    .toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 100; max-width: 360px; width: calc(100% - 32px);
-      padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500;
-      text-align: center; color: white;
-      animation: slideDown 0.3s ease, fadeOut 0.3s ease 3.5s forwards;
-    }
-    .toast.success { background: var(--green); }
-    .toast.warning { background: var(--amber); }
-    .toast.info { background: var(--blue); }
-    .toast.error { background: var(--red); }
+    /* Toast */
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; max-width: 360px; width: calc(100% - 32px); padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; text-align: center; color: white; animation: slideDown 0.3s ease, fadeOut 0.3s ease 3.5s forwards; }
+    .toast.success { background: var(--green); } .toast.warning { background: var(--amber); } .toast.info { background: var(--blue); } .toast.error { background: var(--red); }
     @keyframes slideDown { from { transform: translateX(-50%) translateY(-20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
     @keyframes fadeOut { to { opacity: 0; pointer-events: none; } }
 
-    /* ── Screens ── */
-    .screen { display: none; }
-    .screen.active { display: block; }
+    /* Screens */
+    .screen { display: none; } .screen.active { display: block; }
 
-    /* ── Auth Screens ── */
+    /* Auth */
     .auth-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
     .auth-logo { width: 72px; height: 72px; border-radius: 18px; background: var(--green-dim); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
     .auth-logo svg { width: 36px; height: 36px; color: var(--green); }
@@ -60,63 +44,59 @@
     .auth-card { width: 100%; background: rgba(30,41,59,0.6); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
     .form-group { margin-bottom: 14px; }
     .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text3); margin-bottom: 6px; }
-    .form-input {
-      width: 100%; background: var(--bg); border: 1px solid var(--border2);
-      color: var(--text); border-radius: 12px; padding: 10px 12px 10px 38px;
-      font-size: 14px; outline: none; transition: border-color 0.2s;
-    }
+    .form-input { width: 100%; background: var(--bg); border: 1px solid var(--border2); color: var(--text); border-radius: 12px; padding: 10px 12px 10px 38px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+    .form-input.no-icon { padding-left: 12px; }
     .form-input:focus { border-color: var(--green); box-shadow: 0 0 0 2px rgba(16,185,129,0.15); }
     .form-input::placeholder { color: var(--text4); }
     .input-wrap { position: relative; }
     .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text4); width: 16px; height: 16px; }
-    .btn {
-      width: 100%; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: all 0.2s;
-    }
-    .btn-primary { background: var(--green); color: white; }
-    .btn-primary:hover { background: #059669; }
-    .btn-primary:disabled { background: var(--bg3); color: var(--text4); cursor: not-allowed; }
-    .btn-secondary { background: rgba(51,65,85,0.5); color: var(--text2); border: 1px solid var(--border2); }
-    .btn-secondary:hover { background: rgba(51,65,85,0.8); }
-    .btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
-    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+
+    /* Buttons */
+    .btn { width: 100%; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+    .btn-primary { background: var(--green); color: white; } .btn-primary:hover { background: #059669; } .btn-primary:disabled { background: var(--bg3); color: var(--text4); cursor: not-allowed; }
+    .btn-secondary { background: rgba(51,65,85,0.5); color: var(--text2); border: 1px solid var(--border2); } .btn-secondary:hover { background: rgba(51,65,85,0.8); }
+    .btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.3); } .btn-danger:hover { background: rgba(239,68,68,0.25); }
+    .btn-purple { background: var(--purple); color: white; } .btn-purple:hover { background: #7c3aed; }
+    .btn-sm { padding: 8px 14px; font-size: 12px; width: auto; border-radius: 8px; }
     .divider { display: flex; align-items: center; margin: 16px 0; }
     .divider::before, .divider::after { content: ''; flex: 1; border-top: 1px solid var(--border); }
     .divider span { padding: 0 12px; font-size: 12px; color: var(--text4); }
 
-    /* ── Dashboard Header ── */
-    .header {
-      background: rgba(30,41,59,0.5); border-bottom: 1px solid var(--border);
-      padding: 12px 16px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px);
-    }
+    /* Header */
+    .header { background: rgba(30,41,59,0.5); border-bottom: 1px solid var(--border); padding: 12px 16px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; }
     .header-left { display: flex; align-items: center; gap: 12px; }
     .header-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--green-dim); display: flex; align-items: center; justify-content: center; }
     .header-icon svg { width: 18px; height: 18px; color: var(--green); }
     .header-title { font-size: 14px; font-weight: 600; line-height: 1.2; }
     .header-sub { font-size: 12px; color: var(--text4); }
+    .header-actions { display: flex; gap: 4px; }
     .btn-icon { width: 36px; height: 36px; border-radius: 10px; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--text3); transition: all 0.2s; }
     .btn-icon:hover { background: var(--bg3); color: white; }
     .btn-icon svg { width: 18px; height: 18px; }
 
-    /* ── Dashboard Content ── */
+    /* Tabs */
+    .tabs { display: flex; gap: 4px; padding: 12px 16px 0; }
+    .tab { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 500; text-align: center; background: transparent; color: var(--text4); transition: all 0.2s; }
+    .tab.active { background: var(--green-dim); color: var(--green); }
+    .tab-content { display: none; } .tab-content.active { display: block; }
+
+    /* Content */
     .content { padding: 16px; padding-bottom: 32px; }
     .section { margin-bottom: 16px; }
     .section-title { font-size: 11px; font-weight: 600; color: var(--text4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; padding-left: 4px; }
     .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding: 0 4px; }
     .section-count { font-size: 12px; color: var(--text4); }
 
-    /* ── Status Banner ── */
+    /* Banners */
     .banner { border-radius: 16px; padding: 16px; margin-bottom: 16px; }
     .banner-charging { background: var(--green-dim); border: 1px solid rgba(16,185,129,0.3); }
     .banner-claim { background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.3); animation: pulse-border 2s infinite; }
     @keyframes pulse-border { 0%,100% { border-color: rgba(245,158,11,0.3); } 50% { border-color: rgba(245,158,11,0.6); } }
     .banner-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .banner-header svg { width: 22px; height: 22px; }
-    .banner-header .green { color: var(--green); }
-    .banner-header .amber { color: var(--amber); }
     .banner-title { font-size: 14px; font-weight: 600; }
-    .banner-title.green { color: #6ee7b7; }
-    .banner-title.amber { color: #fcd34d; }
+    .banner-title.green { color: #6ee7b7; } .banner-title.amber { color: #fcd34d; }
     .banner-sub { font-size: 12px; color: var(--text4); }
     .timer-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
     .timer-label { font-size: 12px; color: var(--text3); }
@@ -126,58 +106,34 @@
     .progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 1s linear; }
     .claim-timer { font-size: 28px; font-weight: 700; font-family: 'SF Mono', 'Fira Code', monospace; margin-bottom: 12px; }
 
-    /* ── Charger Cards ── */
-    .charger-card {
-      background: rgba(30,41,59,0.6); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 8px;
-    }
+    /* Charger Cards */
+    .charger-card { background: rgba(30,41,59,0.6); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 8px; }
     .charger-top { display: flex; align-items: center; justify-content: space-between; }
     .charger-left { display: flex; align-items: center; gap: 12px; }
-    .charger-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .charger-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
     .charger-icon svg { width: 20px; height: 20px; }
     .charger-icon.green { background: var(--green-dim); color: var(--green); }
     .charger-icon.red { background: var(--red-dim); color: var(--red); }
     .charger-icon.amber { background: var(--amber-dim); color: var(--amber); }
     .charger-name { font-size: 14px; font-weight: 500; }
     .charger-loc { font-size: 12px; color: var(--text4); }
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
-    }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
     .status-badge .dot { width: 6px; height: 6px; border-radius: 999px; }
-    .status-badge.green { background: var(--green-dim); color: var(--green); }
-    .status-badge.green .dot { background: var(--green); }
-    .status-badge.red { background: var(--red-dim); color: var(--red); }
-    .status-badge.red .dot { background: var(--red); animation: pulse-dot 1.5s infinite; }
-    .status-badge.amber { background: var(--amber-dim); color: var(--amber); }
-    .status-badge.amber .dot { background: var(--amber); animation: pulse-dot 1.5s infinite; }
+    .status-badge.green { background: var(--green-dim); color: var(--green); } .status-badge.green .dot { background: var(--green); }
+    .status-badge.red { background: var(--red-dim); color: var(--red); } .status-badge.red .dot { background: var(--red); animation: pulse-dot 1.5s infinite; }
+    .status-badge.amber { background: var(--amber-dim); color: var(--amber); } .status-badge.amber .dot { background: var(--amber); animation: pulse-dot 1.5s infinite; }
     @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
     .charger-detail { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text4); display: flex; align-items: center; gap: 6px; }
     .charger-detail svg { width: 12px; height: 12px; }
-    .charger-time { font-size: 11px; color: var(--text4); margin-top: 4px; }
 
-    /* ── Queue Items ── */
-    .queue-empty {
-      background: rgba(30,41,59,0.4); border: 1px dashed var(--border);
-      border-radius: 14px; padding: 32px 16px; text-align: center;
-    }
+    /* Queue Items */
+    .queue-empty { background: rgba(30,41,59,0.4); border: 1px dashed var(--border); border-radius: 14px; padding: 32px 16px; text-align: center; }
     .queue-empty svg { width: 28px; height: 28px; color: var(--text4); margin-bottom: 8px; }
     .queue-empty p { font-size: 14px; color: var(--text4); }
     .queue-empty .small { font-size: 12px; color: var(--text4); opacity: 0.6; margin-top: 4px; }
-    .queue-item {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px; border-radius: 12px; margin-bottom: 6px;
-      background: rgba(30,41,59,0.4); border: 1px solid var(--border);
-    }
+    .queue-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; margin-bottom: 6px; background: rgba(30,41,59,0.4); border: 1px solid var(--border); }
     .queue-item.me { background: var(--blue-dim); border-color: rgba(59,130,246,0.3); }
-    .queue-pos {
-      width: 32px; height: 32px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; background: var(--bg3); color: var(--text3);
-    }
+    .queue-pos { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: var(--bg3); color: var(--text3); }
     .queue-item.me .queue-pos { background: var(--blue-dim); color: var(--blue); }
     .queue-info { flex: 1; min-width: 0; }
     .queue-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -185,38 +141,38 @@
     .queue-time { font-size: 12px; color: var(--text4); }
     .queue-wait { font-size: 12px; font-weight: 500; color: var(--blue); white-space: nowrap; }
 
-    /* ── Action Area ── */
+    /* Booking */
+    .booking-form { background: rgba(30,41,59,0.6); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .form-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .form-row > * { flex: 1; }
+    .booking-card { background: rgba(30,41,59,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+    .booking-card.mine { background: var(--purple-dim); border-color: rgba(139,92,246,0.3); }
+    .booking-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--purple-dim); display: flex; align-items: center; justify-content: center; }
+    .booking-icon svg { width: 16px; height: 16px; color: var(--purple); }
+    .booking-info { flex: 1; min-width: 0; }
+    .booking-charger { font-size: 13px; font-weight: 500; }
+    .booking-when { font-size: 12px; color: var(--text4); }
+    .booking-card.mine .booking-charger { color: #c4b5fd; }
+
+    /* Action Area */
     .action-area { margin-bottom: 16px; }
-    .queue-status-box {
-      background: var(--blue-dim); border: 1px solid rgba(59,130,246,0.2);
-      border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 8px;
-    }
+    .queue-status-box { background: var(--blue-dim); border: 1px solid rgba(59,130,246,0.2); border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 8px; }
     .queue-status-box .pos { font-size: 14px; font-weight: 500; color: #93c5fd; }
     .queue-status-box .wait { font-size: 12px; color: rgba(59,130,246,0.6); margin-top: 2px; }
 
-    /* ── Notifications ── */
-    .notif-item {
-      background: rgba(30,41,59,0.4); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 6px;
-      display: flex; align-items: flex-start; gap: 10px;
-    }
+    /* Notifications */
+    .notif-item { background: rgba(30,41,59,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 10px; }
     .notif-item svg { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
-    .notif-item .green { color: var(--green); }
-    .notif-item .amber { color: var(--amber); }
-    .notif-item .blue { color: var(--blue); }
+    .notif-item .green { color: var(--green); } .notif-item .amber { color: var(--amber); } .notif-item .blue { color: var(--blue); }
     .notif-msg { font-size: 13px; color: var(--text2); }
     .notif-time { font-size: 11px; color: var(--text4); margin-top: 2px; }
 
-    /* ── Info Box ── */
-    .info-box {
-      background: rgba(30,41,59,0.3); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px;
-    }
+    /* Info */
+    .info-box { background: rgba(30,41,59,0.3); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .info-box h3 { font-size: 11px; font-weight: 600; color: var(--text4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
     .info-step { display: flex; gap: 8px; font-size: 12px; color: var(--text4); margin-bottom: 6px; }
     .info-step .num { color: var(--green); font-weight: 700; }
 
-    /* ── Utilities ── */
     .mt-12 { margin-top: 12px; }
     .hidden { display: none !important; }
   </style>
@@ -225,20 +181,18 @@
 
 <div class="app" id="app">
 
-  <!-- ═══ LOGIN SCREEN ═══ -->
+  <!-- LOGIN -->
   <div class="screen active" id="screen-login">
     <div class="auth-container">
-      <div class="auth-logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      </div>
+      <div class="auth-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
       <h1 class="auth-title">EV Queue</h1>
       <p class="auth-subtitle">Building EV Charger Management</p>
       <div class="auth-card">
         <div class="form-group">
-          <label class="form-label">Unit / Apartment Number</label>
+          <label class="form-label">Car Plate Number</label>
           <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <input class="form-input" id="login-unit" type="text" placeholder="e.g. 4B, 12A" autocapitalize="characters" />
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="18" rx="2" ry="2"/><line x1="1" y1="9" x2="23" y2="9"/></svg>
+            <input class="form-input" id="login-plate" type="text" placeholder="e.g. A 12345 Dubai" autocapitalize="characters" />
           </div>
         </div>
         <div class="form-group">
@@ -250,456 +204,294 @@
         </div>
         <button class="btn btn-primary" id="btn-login">Sign In</button>
         <div class="divider"><span>New here?</span></div>
-        <button class="btn btn-secondary" id="btn-go-register">Register Your Unit</button>
+        <button class="btn btn-secondary" id="btn-go-register">Register Your Car</button>
       </div>
     </div>
   </div>
 
-  <!-- ═══ REGISTER SCREEN ═══ -->
+  <!-- REGISTER -->
   <div class="screen" id="screen-register">
     <div class="auth-container">
-      <div class="auth-logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      </div>
+      <div class="auth-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
       <h1 class="auth-title">Register</h1>
       <p class="auth-subtitle">Set up your account to join the queue</p>
       <div class="auth-card">
-        <div class="form-group">
-          <label class="form-label">Your Name</label>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <input class="form-input" id="reg-name" type="text" placeholder="John Smith" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Unit / Apartment</label>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <input class="form-input" id="reg-unit" type="text" placeholder="e.g. 4B" autocapitalize="characters" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Car (Make & Model)</label>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <input class="form-input" id="reg-car" type="text" placeholder="e.g. Tesla Model 3" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone (optional)</label>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <input class="form-input" id="reg-phone" type="tel" placeholder="+971 ..." />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Create a PIN (4+ digits)</label>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <input class="form-input" id="reg-pin" type="password" inputmode="numeric" placeholder="e.g. 1234" maxlength="6" />
-          </div>
-        </div>
+        <div class="form-group"><label class="form-label">Your Name</label><div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input class="form-input" id="reg-name" type="text" placeholder="John Smith" /></div></div>
+        <div class="form-group"><label class="form-label">Car Plate Number</label><div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="18" rx="2" ry="2"/><line x1="1" y1="9" x2="23" y2="9"/></svg><input class="form-input" id="reg-plate" type="text" placeholder="e.g. A 12345 Dubai" autocapitalize="characters" /></div></div>
+        <div class="form-group"><label class="form-label">Car (Make & Model)</label><div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><input class="form-input" id="reg-car" type="text" placeholder="e.g. Tesla Model 3" /></div></div>
+        <div class="form-group"><label class="form-label">Phone (optional)</label><div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><input class="form-input" id="reg-phone" type="tel" placeholder="+971 ..." /></div></div>
+        <div class="form-group"><label class="form-label">Create a PIN (4+ digits)</label><div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input class="form-input" id="reg-pin" type="password" inputmode="numeric" placeholder="e.g. 1234" maxlength="6" /></div></div>
         <button class="btn btn-primary" id="btn-register">Create Account</button>
         <button class="btn btn-secondary mt-12" id="btn-go-login">Back to Sign In</button>
       </div>
     </div>
   </div>
 
-  <!-- ═══ DASHBOARD SCREEN ═══ -->
+  <!-- DASHBOARD -->
   <div class="screen" id="screen-dashboard">
     <div class="header">
       <div class="header-inner">
         <div class="header-left">
-          <div class="header-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <div>
-            <div class="header-title">EV Queue</div>
-            <div class="header-sub" id="header-user-info"></div>
-          </div>
+          <div class="header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div><div class="header-title">EV Queue</div><div class="header-sub" id="header-user-info"></div></div>
         </div>
-        <button class="btn-icon" id="btn-logout">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1-2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </button>
+        <div class="header-actions">
+          <button class="btn-icon" id="btn-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+        </div>
       </div>
     </div>
 
-    <div class="content">
-      <!-- Charging Banner -->
-      <div class="banner banner-charging hidden" id="banner-charging">
-        <div class="banner-header">
-          <svg class="green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><path d="M11 6V2M7 6V2"/></svg>
-          <div>
-            <div class="banner-title green">You're charging</div>
-            <div class="banner-sub" id="charging-charger-name"></div>
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="queue">Queue</button>
+      <button class="tab" data-tab="book">Book</button>
+    </div>
+
+    <!-- QUEUE TAB -->
+    <div class="tab-content active" id="tab-queue">
+      <div class="content">
+        <div class="banner banner-charging hidden" id="banner-charging">
+          <div class="banner-header"><svg style="color:var(--green)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><path d="M11 6V2M7 6V2"/></svg><div><div class="banner-title green">You're charging</div><div class="banner-sub" id="charging-charger-name"></div></div></div>
+          <div class="timer-row"><div><div class="timer-label">Elapsed</div><div class="timer-value" id="charging-elapsed">0:00</div></div><div style="text-align:right"><div class="timer-label">Remaining</div><div class="timer-value" id="charging-remaining">4:00:00</div></div></div>
+          <div class="progress-bar"><div class="progress-fill" id="charging-progress" style="width:0%"></div></div>
+          <button class="btn btn-danger" id="btn-stop-charging">Stop Charging & Free Up Charger</button>
+        </div>
+        <div class="banner banner-claim hidden" id="banner-claim">
+          <div class="banner-header"><svg style="color:var(--amber)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div><div class="banner-title amber">It's your turn!</div><div class="banner-sub" id="claim-charger-name"></div></div></div>
+          <div class="timer-label">Time to claim</div>
+          <div class="claim-timer" id="claim-timer">15:00</div>
+          <button class="btn btn-primary" id="btn-start-charging">Start Charging Now</button>
+        </div>
+        <div class="section"><div class="section-title">Charger Status</div><div id="charger-list"></div></div>
+        <div class="section"><div class="section-header"><div class="section-title" style="margin-bottom:0">Queue</div><div class="section-count" id="queue-count">0 waiting</div></div><div id="queue-list"></div></div>
+        <div class="action-area" id="action-area"></div>
+        <div class="section hidden" id="notif-section"><div class="section-title">Recent Notifications</div><div id="notif-list"></div></div>
+        <div class="info-box">
+          <h3>How it works</h3>
+          <div class="info-step"><span class="num">1.</span> Join the queue or book a slot in advance</div>
+          <div class="info-step"><span class="num">2.</span> You'll be notified when a charger is free</div>
+          <div class="info-step"><span class="num">3.</span> You have 15 minutes to start charging</div>
+          <div class="info-step"><span class="num">4.</span> Maximum charge time: 4 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK TAB -->
+    <div class="tab-content" id="tab-book">
+      <div class="content">
+        <div class="section">
+          <div class="section-title">Book a Slot</div>
+          <div class="booking-form">
+            <div class="form-group">
+              <label class="form-label">Charger</label>
+              <select class="form-input no-icon" id="book-charger" style="padding-left:12px"></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">Date</label>
+                <input class="form-input no-icon" id="book-date" type="date" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">Start Time</label>
+                <input class="form-input no-icon" id="book-start" type="time" />
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">End Time</label>
+                <input class="form-input no-icon" id="book-end" type="time" />
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--text4);margin-bottom:12px">Max 4 hours per booking. Up to 7 days ahead. Max 2 active bookings.</div>
+            <button class="btn btn-purple" id="btn-book">Book Slot</button>
           </div>
         </div>
-        <div class="timer-row">
-          <div>
-            <div class="timer-label">Elapsed</div>
-            <div class="timer-value" id="charging-elapsed">0:00</div>
-          </div>
-          <div style="text-align:right">
-            <div class="timer-label">Remaining</div>
-            <div class="timer-value" id="charging-remaining">4:00:00</div>
-          </div>
+
+        <div class="section" id="my-bookings-section">
+          <div class="section-title">My Bookings</div>
+          <div id="my-bookings-list"></div>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="charging-progress" style="width:0%"></div></div>
-        <button class="btn btn-danger" id="btn-stop-charging">Stop Charging & Free Up Charger</button>
-      </div>
 
-      <!-- Claim Banner -->
-      <div class="banner banner-claim hidden" id="banner-claim">
-        <div class="banner-header">
-          <svg class="amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <div>
-            <div class="banner-title amber">It's your turn!</div>
-            <div class="banner-sub" id="claim-charger-name"></div>
-          </div>
+        <div class="section">
+          <div class="section-title">All Upcoming Bookings</div>
+          <div id="all-bookings-list"></div>
         </div>
-        <div class="timer-label">Time to claim</div>
-        <div class="claim-timer" id="claim-timer">15:00</div>
-        <button class="btn btn-primary" id="btn-start-charging">Start Charging Now</button>
-      </div>
-
-      <!-- Charger Status -->
-      <div class="section">
-        <div class="section-title">Charger Status</div>
-        <div id="charger-list"></div>
-      </div>
-
-      <!-- Queue -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-title" style="margin-bottom:0">Queue</div>
-          <div class="section-count" id="queue-count">0 waiting</div>
-        </div>
-        <div id="queue-list"></div>
-      </div>
-
-      <!-- Action Button -->
-      <div class="action-area" id="action-area"></div>
-
-      <!-- Notifications -->
-      <div class="section hidden" id="notif-section">
-        <div class="section-title">Recent Notifications</div>
-        <div id="notif-list"></div>
-      </div>
-
-      <!-- Info -->
-      <div class="info-box">
-        <h3>How it works</h3>
-        <div class="info-step"><span class="num">1.</span> Join the queue when you need to charge</div>
-        <div class="info-step"><span class="num">2.</span> You'll be notified when a charger is free</div>
-        <div class="info-step"><span class="num">3.</span> You have 15 minutes to start charging</div>
-        <div class="info-step"><span class="num">4.</span> Maximum charge time: 4 hours</div>
       </div>
     </div>
   </div>
-
 </div>
 
 <script>
 (function() {
-  // ─── State ──────────────────────────────────────────────────────────
-  let currentUser = null;
-  let appState = null;
-  let eventSource = null;
-  let tickInterval = null;
+  let currentUser = null, appState = null, eventSource = null, tickInterval = null;
   const AVG_CHARGE_MS = 2 * 60 * 60 * 1000;
 
-  // ─── DOM Helpers ────────────────────────────────────────────────────
   const $ = (sel) => document.querySelector(sel);
   const show = (el) => el?.classList.remove("hidden");
   const hide = (el) => el?.classList.add("hidden");
 
-  function showScreen(name) {
-    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-    $(`#screen-${name}`)?.classList.add("active");
-  }
+  function showScreen(name) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); $(`#screen-${name}`)?.classList.add("active"); }
+  function showToast(msg, type = "info") { const existing = document.querySelector(".toast"); if (existing) existing.remove(); const el = document.createElement("div"); el.className = `toast ${type}`; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 4000); }
+  function formatTime(ms) { if (ms <= 0) return "0:00"; const hrs = Math.floor(ms/3600000), mins = Math.floor((ms%3600000)/60000), secs = Math.floor((ms%60000)/1000); if (hrs > 0) return `${hrs}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`; return `${mins}:${String(secs).padStart(2,"0")}`; }
+  function timeAgo(ts) { const diff = Date.now()-ts; if (diff < 60000) return "just now"; if (diff < 3600000) return `${Math.floor(diff/60000)}m ago`; return `${Math.floor(diff/3600000)}h ${Math.floor((diff%3600000)/60000)}m ago`; }
+  function fmtDateTime(ts) { return new Date(ts).toLocaleString("en-GB", { weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }); }
+  function fmtTime(ts) { return new Date(ts).toLocaleString("en-GB", { hour:"2-digit", minute:"2-digit" }); }
 
-  function showToast(msg, type = "info") {
-    const existing = document.querySelector(".toast");
-    if (existing) existing.remove();
-    const el = document.createElement("div");
-    el.className = `toast ${type}`;
-    el.textContent = msg;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 4000);
-  }
+  async function apiPost(url, body) { const res = await fetch(url, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) }); const data = await res.json(); if (!res.ok) throw new Error(data.error || "Request failed"); return data; }
 
-  function formatTime(ms) {
-    if (ms <= 0) return "0:00";
-    const hrs = Math.floor(ms / 3600000);
-    const mins = Math.floor((ms % 3600000) / 60000);
-    const secs = Math.floor((ms % 60000) / 1000);
-    if (hrs > 0) return `${hrs}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
-    return `${mins}:${String(secs).padStart(2,"0")}`;
-  }
+  // Tabs
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      $(`#tab-${tab.dataset.tab}`).classList.add("active");
+    };
+  });
 
-  function timeAgo(ts) {
-    const diff = Date.now() - ts;
-    if (diff < 60000) return "just now";
-    if (diff < 3600000) return `${Math.floor(diff/60000)}m ago`;
-    return `${Math.floor(diff/3600000)}h ${Math.floor((diff%3600000)/60000)}m ago`;
-  }
-
-  async function apiPost(url, body) {
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Request failed");
-    return data;
-  }
-
-  // ─── Auth ───────────────────────────────────────────────────────────
+  // Auth
   $("#btn-go-register").onclick = () => showScreen("register");
   $("#btn-go-login").onclick = () => showScreen("login");
 
   $("#btn-login").onclick = async () => {
-    const unit = $("#login-unit").value.trim();
-    const pin = $("#login-pin").value.trim();
-    if (!unit || !pin) { showToast("Enter your unit and PIN", "warning"); return; }
-    try {
-      const data = await apiPost("/api/login", { unit, pin });
-      currentUser = data.user;
-      enterDashboard();
-    } catch (e) { showToast(e.message || "Connection error", "error"); }
+    const plate = $("#login-plate").value.trim(), pin = $("#login-pin").value.trim();
+    if (!plate || !pin) { showToast("Enter your plate and PIN","warning"); return; }
+    try { const data = await apiPost("/api/login",{plate,pin}); currentUser = data.user; enterDashboard(); } catch(e) { showToast(e.message||"Connection error","error"); }
   };
-
   $("#btn-register").onclick = async () => {
-    const name = $("#reg-name").value.trim();
-    const unit = $("#reg-unit").value.trim();
-    const car = $("#reg-car").value.trim();
-    const phone = $("#reg-phone").value.trim();
-    const pin = $("#reg-pin").value.trim();
-    if (!name || !unit || !car || !pin) { showToast("Fill in all required fields", "warning"); return; }
-    if (pin.length < 4) { showToast("PIN must be at least 4 digits", "warning"); return; }
-    try {
-      const data = await apiPost("/api/register", { name, unit, car, phone, pin });
-      currentUser = data.user;
-      showToast(`Welcome, ${name}!`, "success");
-      enterDashboard();
-    } catch (e) { showToast(e.message || "Connection error", "error"); }
+    const name=$("#reg-name").value.trim(), plate=$("#reg-plate").value.trim(), car=$("#reg-car").value.trim(), phone=$("#reg-phone").value.trim(), pin=$("#reg-pin").value.trim();
+    if (!name||!plate||!car||!pin) { showToast("Fill in all required fields","warning"); return; }
+    if (pin.length<4) { showToast("PIN must be at least 4 digits","warning"); return; }
+    try { const data = await apiPost("/api/register",{name,plate,car,phone,pin}); currentUser = data.user; showToast(`Welcome, ${name}!`,"success"); enterDashboard(); } catch(e) { showToast(e.message||"Connection error","error"); }
   };
 
-  // Allow Enter key on login/register
-  ["#login-pin", "#login-unit"].forEach(sel => {
-    $(sel).addEventListener("keydown", (e) => { if (e.key === "Enter") $("#btn-login").click(); });
-  });
-  $("#reg-pin").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#btn-register").click(); });
+  ["#login-pin","#login-plate"].forEach(sel => { $(sel)?.addEventListener("keydown", e => { if(e.key==="Enter") $("#btn-login").click(); }); });
+  $("#reg-pin")?.addEventListener("keydown", e => { if(e.key==="Enter") $("#btn-register").click(); });
 
-  // ─── Dashboard ──────────────────────────────────────────────────────
+  // Dashboard
   function enterDashboard() {
     showScreen("dashboard");
-    $("#header-user-info").textContent = `Unit ${currentUser.unit} — ${currentUser.name}`;
-
-    // Connect SSE for real-time updates
+    $("#header-user-info").textContent = `${currentUser.plate} — ${currentUser.name}`;
     if (eventSource) eventSource.close();
     eventSource = new EventSource(`/api/events?userId=${currentUser.id}`);
-    eventSource.onmessage = (e) => {
-      try {
-        const msg = JSON.parse(e.data);
-        if (msg.type === "state_update") { appState = msg.payload; renderDashboard(); }
-        if (msg.type === "notification") {
-          showToast(msg.payload.message, msg.payload.type);
-          if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("EV Queue", { body: msg.payload.message });
-          }
-        }
-      } catch (err) {}
-    };
-    eventSource.onerror = () => { /* SSE will auto-reconnect */ };
-
-    // Ask for notification permission
-    if ("Notification" in window && Notification.permission === "default") {
-      Notification.requestPermission();
-    }
-
-    // Start tick for live timers
+    eventSource.onmessage = e => { try { const msg = JSON.parse(e.data); if (msg.type==="state_update") { appState = msg.payload; renderDashboard(); } if (msg.type==="notification") { showToast(msg.payload.message, msg.payload.type); if ("Notification" in window && Notification.permission==="granted") new Notification("EV Queue",{body:msg.payload.message}); } } catch(err){} };
+    if ("Notification" in window && Notification.permission==="default") Notification.requestPermission();
     tickInterval = setInterval(renderTimers, 1000);
+    initBookingForm();
   }
 
-  $("#btn-logout").onclick = () => {
-    if (eventSource) eventSource.close();
-    if (tickInterval) clearInterval(tickInterval);
-    currentUser = null; appState = null;
-    showScreen("login");
-    $("#login-unit").value = ""; $("#login-pin").value = "";
+  $("#btn-logout").onclick = () => { if(eventSource) eventSource.close(); if(tickInterval) clearInterval(tickInterval); currentUser=null; appState=null; showScreen("login"); $("#login-plate").value=""; $("#login-pin").value=""; };
+
+  // Booking form init
+  function initBookingForm() {
+    const today = new Date().toISOString().split("T")[0];
+    $("#book-date").value = today;
+    $("#book-date").min = today;
+    const maxDate = new Date(Date.now() + 7*24*60*60*1000).toISOString().split("T")[0];
+    $("#book-date").max = maxDate;
+    const now = new Date();
+    const mins = now.getMinutes();
+    const roundedMins = mins < 30 ? 30 : 0;
+    const startHr = mins < 30 ? now.getHours() : now.getHours() + 1;
+    const endHr = startHr + 2;
+    $("#book-start").value = `${String(startHr).padStart(2,"0")}:${String(roundedMins).padStart(2,"0")}`;
+    $("#book-end").value = `${String(endHr > 23 ? 23 : endHr).padStart(2,"0")}:${String(roundedMins).padStart(2,"0")}`;
+  }
+
+  $("#btn-book").onclick = async () => {
+    const chargerId = $("#book-charger").value;
+    const date = $("#book-date").value;
+    const startStr = $("#book-start").value;
+    const endStr = $("#book-end").value;
+    if (!chargerId||!date||!startStr||!endStr) { showToast("Fill in all fields","warning"); return; }
+    const startTime = new Date(`${date}T${startStr}:00`).getTime();
+    let endTime = new Date(`${date}T${endStr}:00`).getTime();
+    if (endTime <= startTime) { showToast("End time must be after start time","warning"); return; }
+    try { await apiPost("/api/book",{userId:currentUser.id,chargerId,startTime,endTime}); showToast("Booking confirmed!","success"); } catch(e) { showToast(e.message,"error"); }
   };
 
-  // ─── Render ─────────────────────────────────────────────────────────
+  // Render
   function renderDashboard() {
-    if (!appState || !currentUser) return;
-    const { chargers, chargerList, queue, claimWindow, notifications, config } = appState;
+    if (!appState||!currentUser) return;
+    const {chargers,chargerList,queue,claimWindow,notifications,config,bookings,myBookings} = appState;
 
-    // Am I charging?
+    const chargerSelect = $("#book-charger");
+    if (chargerSelect.options.length === 0) {
+      chargerList.forEach(c => { const o = document.createElement("option"); o.value=c.id; o.textContent=`${c.name} — ${c.location}`; chargerSelect.appendChild(o); });
+    }
+
     let myCharging = null;
-    Object.entries(chargers).forEach(([id, c]) => {
-      if (c.userId === currentUser.id && c.status === "in_use") myCharging = { id, ...c };
-    });
+    Object.entries(chargers).forEach(([id,c]) => { if(c.userId===currentUser.id && c.status==="in_use") myCharging={id,...c}; });
+    const myClaim = claimWindow?.userId===currentUser.id ? claimWindow : null;
+    const myQueueIdx = queue.findIndex(q=>q.userId===currentUser.id);
+    const myQueuePos = myQueueIdx>=0 ? myQueueIdx+1 : 0;
 
-    // My claim?
-    const myClaim = claimWindow?.userId === currentUser.id ? claimWindow : null;
+    if (myCharging) { show($("#banner-charging")); const ch=chargerList.find(c=>c.id===myCharging.id); $("#charging-charger-name").textContent=`${ch?.name} — ${ch?.location}`; $("#btn-stop-charging").onclick=async()=>{try{await apiPost("/api/stop-charging",{userId:currentUser.id,chargerId:myCharging.id})}catch(e){showToast(e.message,"error")}}; } else { hide($("#banner-charging")); }
 
-    // My queue position
-    const myQueueIdx = queue.findIndex(q => q.userId === currentUser.id);
-    const myQueuePos = myQueueIdx >= 0 ? myQueueIdx + 1 : 0;
+    if (myClaim) { show($("#banner-claim")); const ch=chargerList.find(c=>c.id===myClaim.chargerId); $("#claim-charger-name").textContent=`${ch?.name} is available`; $("#btn-start-charging").onclick=async()=>{try{await apiPost("/api/start-charging",{userId:currentUser.id,chargerId:myClaim.chargerId})}catch(e){showToast(e.message,"error")}}; } else { hide($("#banner-claim")); }
 
-    // ── Charging Banner ──
-    if (myCharging) {
-      show($("#banner-charging"));
-      const charger = chargerList.find(c => c.id === myCharging.id);
-      $("#charging-charger-name").textContent = `${charger?.name} — ${charger?.location}`;
-      $("#btn-stop-charging").onclick = async () => { try { await apiPost("/api/stop-charging", { userId: currentUser.id, chargerId: myCharging.id }); } catch(e) { showToast(e.message, "error"); } };
-    } else {
-      hide($("#banner-charging"));
-    }
+    const battSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>`;
+    const battChargeSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="11" y1="10" x2="11" y2="14"/><line x1="9" y1="12" x2="13" y2="12"/></svg>`;
+    const carSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`;
 
-    // ── Claim Banner ──
-    if (myClaim) {
-      show($("#banner-claim"));
-      const charger = chargerList.find(c => c.id === myClaim.chargerId);
-      $("#claim-charger-name").textContent = `${charger?.name} is available`;
-      $("#btn-start-charging").onclick = async () => { try { await apiPost("/api/start-charging", { userId: currentUser.id, chargerId: myClaim.chargerId }); } catch(e) { showToast(e.message, "error"); } };
-    } else {
-      hide($("#banner-claim"));
-    }
-
-    // ── Chargers ──
-    const chargerHtml = chargerList.map(charger => {
-      const status = chargers[charger.id];
-      const isClaimed = claimWindow?.chargerId === charger.id;
-      const isAvailable = status.status === "available" && !isClaimed;
-      let statusBadge, iconClass;
-      if (isAvailable) { statusBadge = `<span class="status-badge green"><span class="dot"></span> Available</span>`; iconClass = "green"; }
-      else if (isClaimed) { statusBadge = `<span class="status-badge amber"><span class="dot"></span> Reserved</span>`; iconClass = "amber"; }
-      else { statusBadge = `<span class="status-badge red"><span class="dot"></span> In Use</span>`; iconClass = "red"; }
-
-      const batteryIcon = status.status === "in_use"
-        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="11" y1="10" x2="11" y2="14"/><line x1="9" y1="12" x2="13" y2="12"/></svg>`
-        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>`;
-
-      let detail = "";
-      if (status.status === "in_use") {
-        const q = queue.find(e => e.userId === status.userId) || {};
-        // Find user info from queue or it's current user
-        const unit = status.userId === currentUser.id ? currentUser.unit : "";
-        const car = status.userId === currentUser.id ? currentUser.car : "";
-        detail = `<div class="charger-detail">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-          ${status.startTime ? timeAgo(status.startTime) : ""}
-        </div>`;
-      }
-
-      return `<div class="charger-card">
-        <div class="charger-top">
-          <div class="charger-left">
-            <div class="charger-icon ${iconClass}">${batteryIcon}</div>
-            <div>
-              <div class="charger-name">${charger.name}</div>
-              <div class="charger-loc">${charger.location}</div>
-            </div>
-          </div>
-          ${statusBadge}
-        </div>
-        ${detail}
-      </div>`;
+    $("#charger-list").innerHTML = chargerList.map(charger => {
+      const status=chargers[charger.id]; const isClaimed=claimWindow?.chargerId===charger.id; const isAvailable=status.status==="available"&&!isClaimed;
+      let badge,iconClass;
+      if(isAvailable){badge=`<span class="status-badge green"><span class="dot"></span> Available</span>`;iconClass="green";}
+      else if(isClaimed){badge=`<span class="status-badge amber"><span class="dot"></span> Reserved</span>`;iconClass="amber";}
+      else{badge=`<span class="status-badge red"><span class="dot"></span> In Use</span>`;iconClass="red";}
+      let detail="";
+      if(status.status==="in_use"&&status.startTime) detail=`<div class="charger-detail">${carSvg} ${timeAgo(status.startTime)}</div>`;
+      return `<div class="charger-card"><div class="charger-top"><div class="charger-left"><div class="charger-icon ${iconClass}">${status.status==="in_use"?battChargeSvg:battSvg}</div><div><div class="charger-name">${charger.name}</div><div class="charger-loc">${charger.location}</div></div></div>${badge}</div>${detail}</div>`;
     }).join("");
-    $("#charger-list").innerHTML = chargerHtml;
 
-    // ── Queue ──
-    $("#queue-count").textContent = `${queue.length} waiting`;
-    if (queue.length === 0 && !myCharging && !myClaim) {
-      $("#queue-list").innerHTML = `<div class="queue-empty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <p>No one in the queue</p>
-        <p class="small">Join to get notified when a charger is free</p>
-      </div>`;
-    } else {
-      const busyCount = Object.values(chargers).filter(c => c.status === "in_use").length;
-      const totalChargers = chargerList.length;
-      $("#queue-list").innerHTML = queue.map((entry, idx) => {
-        const isMe = entry.userId === currentUser.id;
-        const pos = idx + 1;
-        const estWait = Math.ceil((pos * AVG_CHARGE_MS) / totalChargers / 60000);
-        const waitStr = estWait > 60 ? `~${Math.floor(estWait/60)}h ${estWait%60}m` : `~${estWait}m`;
-        return `<div class="queue-item ${isMe ? 'me' : ''}">
-          <div class="queue-pos">${pos}</div>
-          <div class="queue-info">
-            <div class="queue-name">${isMe ? "You" : `Unit ${entry.unit}`}</div>
-            <div class="queue-time">Joined ${timeAgo(entry.joinedAt)}</div>
-          </div>
-          ${isMe ? `<div class="queue-wait">${waitStr} wait</div>` : ""}
-        </div>`;
-      }).join("");
-    }
+    $("#queue-count").textContent=`${queue.length} waiting`;
+    if(queue.length===0&&!myCharging&&!myClaim){ $("#queue-list").innerHTML=`<div class="queue-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>No one in the queue</p><p class="small">Join to get notified when a charger is free</p></div>`; }
+    else { $("#queue-list").innerHTML=queue.map((entry,idx)=>{const isMe=entry.userId===currentUser.id;const pos=idx+1;const estWait=Math.ceil((pos*AVG_CHARGE_MS)/chargerList.length/60000);const waitStr=estWait>60?`~${Math.floor(estWait/60)}h ${estWait%60}m`:`~${estWait}m`;return `<div class="queue-item ${isMe?'me':''}"><div class="queue-pos">${pos}</div><div class="queue-info"><div class="queue-name">${isMe?"You":entry.plate}</div><div class="queue-time">Joined ${timeAgo(entry.joinedAt)}</div></div>${isMe?`<div class="queue-wait">${waitStr} wait</div>`:""}</div>`;}).join(""); }
 
-    // ── Action Button ──
-    const actionArea = $("#action-area");
-    if (myCharging || myClaim) {
-      actionArea.innerHTML = "";
-    } else if (myQueuePos > 0) {
-      const busyCount = Object.values(chargers).filter(c => c.status === "in_use").length;
-      const estWait = Math.ceil((myQueuePos * AVG_CHARGE_MS) / chargerList.length / 60000);
-      const waitStr = estWait > 60 ? `~${Math.floor(estWait/60)}h ${estWait%60}m` : `~${estWait} min`;
-      actionArea.innerHTML = `
-        <div class="queue-status-box">
-          <div class="pos">You're #${myQueuePos} in line</div>
-          <div class="wait">Estimated wait: ${waitStr}</div>
-        </div>
-        <button class="btn btn-secondary" id="btn-leave-queue">Leave Queue</button>`;
-      $("#btn-leave-queue").onclick = async () => { try { await apiPost("/api/leave-queue", { userId: currentUser.id }); } catch(e) { showToast(e.message, "error"); } };
-    } else {
-      actionArea.innerHTML = `<button class="btn btn-primary" id="btn-join-queue" style="box-shadow:0 8px 24px rgba(16,185,129,0.2)">Join Queue for Charging</button>`;
-      $("#btn-join-queue").onclick = async () => { try { await apiPost("/api/join-queue", { userId: currentUser.id }); } catch(e) { showToast(e.message, "error"); } };
-    }
+    const actionArea=$("#action-area");
+    if(myCharging||myClaim){actionArea.innerHTML="";}
+    else if(myQueuePos>0){const estWait=Math.ceil((myQueuePos*AVG_CHARGE_MS)/chargerList.length/60000);const waitStr=estWait>60?`~${Math.floor(estWait/60)}h ${estWait%60}m`:`~${estWait} min`;actionArea.innerHTML=`<div class="queue-status-box"><div class="pos">You're #${myQueuePos} in line</div><div class="wait">Estimated wait: ${waitStr}</div></div><button class="btn btn-secondary" id="btn-leave-queue">Leave Queue</button>`;$("#btn-leave-queue").onclick=async()=>{try{await apiPost("/api/leave-queue",{userId:currentUser.id})}catch(e){showToast(e.message,"error")}};
+    }else{actionArea.innerHTML=`<button class="btn btn-primary" id="btn-join-queue" style="box-shadow:0 8px 24px rgba(16,185,129,0.2)">Join Queue for Charging</button>`;$("#btn-join-queue").onclick=async()=>{try{await apiPost("/api/join-queue",{userId:currentUser.id})}catch(e){showToast(e.message,"error")}};}
 
-    // ── Notifications ──
-    const notifSection = $("#notif-section");
-    if (notifications && notifications.length > 0) {
-      show(notifSection);
-      $("#notif-list").innerHTML = notifications.slice(0, 5).map(n => {
-        let iconSvg, colorClass;
-        if (n.type === "success") { colorClass = "green"; iconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`; }
-        else if (n.type === "warning") { colorClass = "amber"; iconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`; }
-        else { colorClass = "blue"; iconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`; }
-        return `<div class="notif-item">
-          <span class="${colorClass}">${iconSvg}</span>
-          <div>
-            <div class="notif-msg">${n.message}</div>
-            <div class="notif-time">${timeAgo(n.created_at)}</div>
-          </div>
-        </div>`;
+    const notifSection=$("#notif-section");
+    if(notifications&&notifications.length>0){show(notifSection);const checkSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;const warnSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;const bellSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+    $("#notif-list").innerHTML=notifications.slice(0,5).map(n=>{let svg,cls;if(n.type==="success"){cls="green";svg=checkSvg;}else if(n.type==="warning"){cls="amber";svg=warnSvg;}else{cls="blue";svg=bellSvg;}return `<div class="notif-item"><span class="${cls}">${svg}</span><div><div class="notif-msg">${n.message}</div><div class="notif-time">${timeAgo(n.created_at)}</div></div></div>`;}).join("");}else{hide(notifSection);}
+
+    const calSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+    if (myBookings && myBookings.length > 0) {
+      show($("#my-bookings-section"));
+      $("#my-bookings-list").innerHTML = myBookings.map(b => {
+        const ch = chargerList.find(c=>c.id===b.chargerId);
+        return `<div class="booking-card mine"><div class="booking-icon">${calSvg}</div><div class="booking-info"><div class="booking-charger">${ch?.name||b.chargerId}</div><div class="booking-when">${fmtDateTime(b.startTime)} — ${fmtTime(b.endTime)}</div></div><button class="btn btn-sm btn-danger" onclick="window._cancelBooking('${b.id}')">Cancel</button></div>`;
       }).join("");
     } else {
-      hide(notifSection);
+      show($("#my-bookings-section"));
+      $("#my-bookings-list").innerHTML = `<div style="font-size:13px;color:var(--text4);padding:8px 4px">No upcoming bookings</div>`;
+    }
+
+    if (bookings && bookings.length > 0) {
+      $("#all-bookings-list").innerHTML = bookings.map(b => {
+        const ch = chargerList.find(c=>c.id===b.chargerId);
+        const isMe = b.userId === currentUser.id;
+        return `<div class="booking-card ${isMe?'mine':''}"><div class="booking-icon">${calSvg}</div><div class="booking-info"><div class="booking-charger">${ch?.name||b.chargerId} — ${isMe?'You':b.plate}</div><div class="booking-when">${fmtDateTime(b.startTime)} — ${fmtTime(b.endTime)}</div></div></div>`;
+      }).join("");
+    } else {
+      $("#all-bookings-list").innerHTML = `<div style="font-size:13px;color:var(--text4);padding:8px 4px">No upcoming bookings</div>`;
     }
 
     renderTimers();
   }
 
+  window._cancelBooking = async (bookingId) => {
+    try { await apiPost("/api/cancel-booking", { userId: currentUser.id, bookingId }); showToast("Booking cancelled", "info"); } catch(e) { showToast(e.message, "error"); }
+  };
+
   function renderTimers() {
-    if (!appState || !currentUser) return;
-    const { chargers, claimWindow, config } = appState;
-
-    // Charging timer
-    Object.entries(chargers).forEach(([id, c]) => {
-      if (c.userId === currentUser.id && c.status === "in_use" && c.startTime) {
-        const elapsed = Date.now() - c.startTime;
-        const remaining = Math.max(0, config.maxChargeMs - elapsed);
-        $("#charging-elapsed").textContent = formatTime(elapsed);
-        const remEl = $("#charging-remaining");
-        remEl.textContent = formatTime(remaining);
-        remEl.className = remaining < 1800000 ? "timer-value warning" : "timer-value";
-        $("#charging-progress").style.width = `${Math.min(100, (elapsed / config.maxChargeMs) * 100)}%`;
-      }
-    });
-
-    // Claim timer
-    if (claimWindow?.userId === currentUser.id) {
-      const remaining = Math.max(0, claimWindow.expiresAt - Date.now());
-      $("#claim-timer").textContent = formatTime(remaining);
-    }
+    if (!appState||!currentUser) return;
+    const {chargers,claimWindow,config}=appState;
+    Object.entries(chargers).forEach(([id,c])=>{if(c.userId===currentUser.id&&c.status==="in_use"&&c.startTime){const el=Date.now()-c.startTime;const rem=Math.max(0,config.maxChargeMs-el);$("#charging-elapsed").textContent=formatTime(el);const r=$("#charging-remaining");r.textContent=formatTime(rem);r.className=rem<1800000?"timer-value warning":"timer-value";$("#charging-progress").style.width=`${Math.min(100,(el/config.maxChargeMs)*100)}%`;}});
+    if(claimWindow?.userId===currentUser.id){const rem=Math.max(0,claimWindow.expiresAt-Date.now());$("#claim-timer").textContent=formatTime(rem);}
   }
 })();
 </script>
