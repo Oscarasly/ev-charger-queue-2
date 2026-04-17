@@ -8,6 +8,7 @@ const url = require("url");
 const PORT = process.env.PORT || 3000;
 const MAX_CHARGE_MS = 4 * 60 * 60 * 1000;
 const CLAIM_WINDOW_MS = 15 * 60 * 1000;
+const MAX_BOOKING_HOURS = 4;
 const DATA_FILE = path.join(__dirname, "data.json");
 const CHARGERS = [
   { id: "charger-1", name: "Charger 1", location: "P1 — Spot A3" },
@@ -19,7 +20,7 @@ function loadData() {
   try {
     if (fs.existsSync(DATA_FILE)) return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   } catch (e) { console.error("Error loading data:", e); }
-  return { users: {}, chargers: {}, queue: [], notifications: {}, claimWindow: null, sessions: [] };
+  return { users: {}, chargers: {}, queue: [], notifications: {}, claimWindow: null, sessions: [], bookings: [] };
 }
 
 function saveData() {
@@ -28,15 +29,16 @@ function saveData() {
 
 let data = loadData();
 
-// Initialize charger state if empty
+// Initialize / migrate
 if (!data.chargers || Object.keys(data.chargers).length === 0) {
   data.chargers = {};
   CHARGERS.forEach(c => { data.chargers[c.id] = { status: "available", userId: null, startTime: null }; });
-  saveData();
 }
 if (!data.queue) data.queue = [];
 if (!data.notifications) data.notifications = {};
 if (!data.sessions) data.sessions = [];
+if (!data.bookings) data.bookings = [];
+saveData();
 
 // ─── Helpers ─────────────────────────────────────────────────────────────
 const uuid = () => crypto.randomUUID();
@@ -51,22 +53,78 @@ function addNotification(userId, message, type = "info") {
   return notif;
 }
 
+// ─── Booking Helpers ─────────────────────────────────────────────────────
+function cleanExpiredBookings() {
+  const now = Date.now();
+  const before = data.bookings.length;
+  data.bookings = data.bookings.filter(b => b.endTime > now || b.status === "completed");
+  // Also mark past non-completed bookings
+  data.bookings.forEach(b => {
+    if (b.endTime <= now && b.status === "confirmed") b.status = "expired";
+  });
+  if (data.bookings.length !== before) saveData();
+}
+
+function hasOverlap(chargerId, startTime, endTime, excludeBookingId) {
+  return data.bookings.some(b =>
+    b.chargerId === chargerId &&
+    b.id !== excludeBookingId &&
+    b.status === "confirmed" &&
+    b.startTime < endTime &&
+    b.endTime > startTime
+  );
+}
+
+function getActiveBooking(chargerId) {
+  const now = Date.now();
+  return data.bookings.find(b =>
+    b.chargerId === chargerId &&
+    b.status === "confirmed" &&
+    b.startTime <= now &&
+    b.endTime > now
+  );
+}
+
+function getUpcomingBookings(chargerId) {
+  const now = Date.now();
+  return data.bookings
+    .filter(b => b.chargerId === chargerId && b.status === "confirmed" && b.endTime > now)
+    .sort((a, b) => a.startTime - b.startTime);
+}
+
+function getUserBookings(userId) {
+  const now = Date.now();
+  return data.bookings
+    .filter(b => b.userId === userId && b.endTime > now && b.status === "confirmed")
+    .sort((a, b) => a.startTime - b.startTime);
+}
+
+// ─── State Builder ───────────────────────────────────────────────────────
 function getFullState(userId) {
+  cleanExpiredBookings();
   return {
     chargers: data.chargers,
     chargerList: CHARGERS,
     queue: data.queue.map((q, idx) => {
       const u = data.users[q.userId];
-      return { userId: q.userId, name: u?.name || "Unknown", unit: u?.unit || "?", car: u?.car || "", joinedAt: q.joinedAt, position: idx + 1 };
+      return { userId: q.userId, name: u?.name || "Unknown", plate: u?.plate || "?", car: u?.car || "", joinedAt: q.joinedAt, position: idx + 1 };
     }),
     claimWindow: data.claimWindow,
     notifications: userId && data.notifications[userId] ? data.notifications[userId].slice(0, 10) : [],
-    config: { maxChargeMs: MAX_CHARGE_MS, claimWindowMs: CLAIM_WINDOW_MS },
+    config: { maxChargeMs: MAX_CHARGE_MS, claimWindowMs: CLAIM_WINDOW_MS, maxBookingHours: MAX_BOOKING_HOURS },
+    bookings: data.bookings
+      .filter(b => b.status === "confirmed" && b.endTime > Date.now())
+      .map(b => {
+        const u = data.users[b.userId];
+        return { id: b.id, chargerId: b.chargerId, userId: b.userId, plate: u?.plate || "?", name: u?.name || "?", startTime: b.startTime, endTime: b.endTime, status: b.status };
+      })
+      .sort((a, b) => a.startTime - b.startTime),
+    myBookings: userId ? getUserBookings(userId) : [],
   };
 }
 
-// ─── SSE (Server-Sent Events) for Real-Time ──────────────────────────────
-const sseClients = new Map(); // Map<clientId, { res, userId }>
+// ─── SSE ─────────────────────────────────────────────────────────────────
+const sseClients = new Map();
 
 function broadcastState() {
   for (const [clientId, client] of sseClients) {
@@ -86,6 +144,13 @@ function sendToUser(userId, event) {
 }
 
 function processNextInQueue(chargerId) {
+  // Don't assign queue if there's an active or imminent booking
+  const now = Date.now();
+  const imminent = data.bookings.find(b =>
+    b.chargerId === chargerId && b.status === "confirmed" && b.startTime <= now + 5 * 60 * 1000 && b.endTime > now
+  );
+  if (imminent) { data.claimWindow = null; saveData(); return; }
+
   if (data.queue.length > 0) {
     const next = data.queue.shift();
     data.claimWindow = { userId: next.userId, chargerId, expiresAt: Date.now() + CLAIM_WINDOW_MS };
@@ -99,11 +164,11 @@ function processNextInQueue(chargerId) {
   }
 }
 
-// ─── Background Timer (claim expiry + max charge) ────────────────────────
+// ─── Background Timer ────────────────────────────────────────────────────
 setInterval(() => {
   let changed = false;
 
-  // Check claim window expiry
+  // Claim window expiry
   if (data.claimWindow && Date.now() > data.claimWindow.expiresAt) {
     const expiredUserId = data.claimWindow.userId;
     const chargerId = data.claimWindow.chargerId;
@@ -113,7 +178,7 @@ setInterval(() => {
     changed = true;
   }
 
-  // Check max charging time
+  // Max charging time
   Object.entries(data.chargers).forEach(([id, c]) => {
     if (c.status === "in_use" && c.startTime) {
       const elapsed = Date.now() - c.startTime;
@@ -121,6 +186,29 @@ setInterval(() => {
         addNotification(c.userId, "Maximum charging time reached. Your session has ended automatically.", "warning");
         data.chargers[id] = { status: "available", userId: null, startTime: null };
         processNextInQueue(id);
+        changed = true;
+      }
+    }
+  });
+
+  // Booking start reminders (5 min before)
+  const now = Date.now();
+  data.bookings.forEach(b => {
+    if (b.status === "confirmed" && !b.reminded && b.startTime - now <= 5 * 60 * 1000 && b.startTime > now) {
+      b.reminded = true;
+      const chargerName = CHARGERS.find(c => c.id === b.chargerId)?.name;
+      addNotification(b.userId, `Your booking on ${chargerName} starts in 5 minutes!`, "success");
+      changed = true;
+    }
+  });
+
+  // Auto-end charging if a booking is about to start on that charger
+  data.bookings.forEach(b => {
+    if (b.status === "confirmed" && b.startTime <= now + 2 * 60 * 1000 && b.startTime > now) {
+      const charger = data.chargers[b.chargerId];
+      if (charger?.status === "in_use" && charger.userId !== b.userId) {
+        addNotification(charger.userId, `A booking is about to start on this charger. Your session has ended.`, "warning");
+        data.chargers[b.chargerId] = { status: "available", userId: null, startTime: null };
         changed = true;
       }
     }
@@ -150,40 +238,90 @@ const server = http.createServer(async (req, res) => {
   const parsed = url.parse(req.url, true);
   const pathname = parsed.pathname;
 
-  // CORS preflight
   if (req.method === "OPTIONS") {
     res.writeHead(204, { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });
     return res.end();
   }
 
-  // ── API Routes ──
+  // ── Admin API ──
+  const ADMIN_KEY = process.env.ADMIN_KEY || "evqueue2024";
+
+  if (pathname === "/api/admin/users" && req.method === "GET") {
+    if (parsed.query.key !== ADMIN_KEY) return sendJson(res, 401, { error: "Invalid admin key" });
+    const users = Object.values(data.users).map(u => ({
+      name: u.name, plate: u.plate, car: u.car, phone: u.phone,
+      registeredAt: new Date(u.createdAt).toISOString(),
+    }));
+    return sendJson(res, 200, { total: users.length, users });
+  }
+
+  if (pathname === "/api/admin/status" && req.method === "GET") {
+    if (parsed.query.key !== ADMIN_KEY) return sendJson(res, 401, { error: "Invalid admin key" });
+    cleanExpiredBookings();
+    return sendJson(res, 200, {
+      totalUsers: Object.keys(data.users).length,
+      chargers: data.chargers,
+      queueLength: data.queue.length,
+      queue: data.queue.map(q => {
+        const u = data.users[q.userId];
+        return { plate: u?.plate, name: u?.name, joinedAt: new Date(q.joinedAt).toISOString() };
+      }),
+      activeBookings: data.bookings.filter(b => b.status === "confirmed" && b.endTime > Date.now()).map(b => {
+        const u = data.users[b.userId];
+        return { plate: u?.plate, name: u?.name, charger: b.chargerId, start: new Date(b.startTime).toISOString(), end: new Date(b.endTime).toISOString() };
+      }),
+      claimWindow: data.claimWindow,
+      connectedClients: sseClients.size,
+    });
+  }
+
+  if (pathname === "/api/admin/remove-user" && req.method === "POST") {
+    if (parsed.query.key !== ADMIN_KEY) return sendJson(res, 401, { error: "Invalid admin key" });
+    try {
+      const { plate } = await parseBody(req);
+      const user = Object.values(data.users).find(u => u.plate === plate?.toUpperCase().trim());
+      if (!user) return sendJson(res, 404, { error: "User not found" });
+      data.queue = data.queue.filter(q => q.userId !== user.id);
+      Object.entries(data.chargers).forEach(([id, c]) => {
+        if (c.userId === user.id) { data.chargers[id] = { status: "available", userId: null, startTime: null }; processNextInQueue(id); }
+      });
+      if (data.claimWindow?.userId === user.id) { const cId = data.claimWindow.chargerId; data.claimWindow = null; processNextInQueue(cId); }
+      data.bookings = data.bookings.filter(b => b.userId !== user.id);
+      delete data.users[user.id];
+      delete data.notifications[user.id];
+      saveData(); broadcastState();
+      return sendJson(res, 200, { message: `User ${plate} removed` });
+    } catch (e) { return sendJson(res, 500, { error: "Failed" }); }
+  }
+
+  // ── Auth ──
   if (pathname === "/api/register" && req.method === "POST") {
     try {
-      const { name, unit, car, phone, pin } = await parseBody(req);
-      if (!name || !unit || !car || !pin) return sendJson(res, 400, { error: "Name, unit, car, and PIN are required" });
+      const { name, plate, car, phone, pin } = await parseBody(req);
+      if (!name || !plate || !car || !pin) return sendJson(res, 400, { error: "Name, plate number, car, and PIN are required" });
       if (pin.length < 4) return sendJson(res, 400, { error: "PIN must be at least 4 digits" });
-      const unitUpper = unit.toUpperCase().trim();
-      const existing = Object.values(data.users).find(u => u.unit === unitUpper);
-      if (existing) return sendJson(res, 409, { error: "This unit is already registered" });
+      const plateUpper = plate.toUpperCase().trim().replace(/\s+/g, " ");
+      const existing = Object.values(data.users).find(u => u.plate === plateUpper);
+      if (existing) return sendJson(res, 409, { error: "This plate number is already registered" });
       const id = uuid();
-      data.users[id] = { id, name: name.trim(), unit: unitUpper, car: car.trim(), phone: (phone || "").trim(), pinHash: hashPin(pin), createdAt: Date.now() };
+      data.users[id] = { id, name: name.trim(), plate: plateUpper, car: car.trim(), phone: (phone || "").trim(), pinHash: hashPin(pin), createdAt: Date.now() };
       saveData();
-      return sendJson(res, 200, { user: { id, name: name.trim(), unit: unitUpper, car: car.trim(), phone: (phone || "").trim() } });
+      return sendJson(res, 200, { user: { id, name: name.trim(), plate: plateUpper, car: car.trim(), phone: (phone || "").trim() } });
     } catch (e) { return sendJson(res, 500, { error: "Registration failed" }); }
   }
 
   if (pathname === "/api/login" && req.method === "POST") {
     try {
-      const { unit, pin } = await parseBody(req);
-      if (!unit || !pin) return sendJson(res, 400, { error: "Unit and PIN are required" });
-      const user = Object.values(data.users).find(u => u.unit === unit.toUpperCase().trim());
-      if (!user) return sendJson(res, 404, { error: "Unit not found. Please register first." });
+      const { plate, pin } = await parseBody(req);
+      if (!plate || !pin) return sendJson(res, 400, { error: "Plate number and PIN are required" });
+      const user = Object.values(data.users).find(u => u.plate === plate.toUpperCase().trim().replace(/\s+/g, " "));
+      if (!user) return sendJson(res, 404, { error: "Plate not found. Please register first." });
       if (user.pinHash !== hashPin(pin)) return sendJson(res, 401, { error: "Incorrect PIN" });
-      return sendJson(res, 200, { user: { id: user.id, name: user.name, unit: user.unit, car: user.car, phone: user.phone } });
+      return sendJson(res, 200, { user: { id: user.id, name: user.name, plate: user.plate, car: user.car, phone: user.phone } });
     } catch (e) { return sendJson(res, 500, { error: "Login failed" }); }
   }
 
-  // ── SSE Endpoint ──
+  // ── SSE ──
   if (pathname === "/api/events") {
     const userId = parsed.query.userId;
     const clientId = uuid();
@@ -195,7 +333,6 @@ const server = http.createServer(async (req, res) => {
     res.write(`data: ${JSON.stringify({ type: "state_update", payload: getFullState(userId) })}\n\n`);
     sseClients.set(clientId, { res, userId });
     req.on("close", () => sseClients.delete(clientId));
-    // Keep alive
     const keepAlive = setInterval(() => {
       try { res.write(": keepalive\n\n"); } catch (e) { clearInterval(keepAlive); sseClients.delete(clientId); }
     }, 30000);
@@ -203,7 +340,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // ── Action Endpoints ──
+  // ── Queue Actions ──
   if (pathname === "/api/join-queue" && req.method === "POST") {
     try {
       const { userId } = await parseBody(req);
@@ -213,8 +350,13 @@ const server = http.createServer(async (req, res) => {
       const hasClaim = data.claimWindow?.userId === userId;
       if (inQueue || isCharging || hasClaim) return sendJson(res, 409, { error: "You're already in the queue or charging." });
 
-      // Check if a charger is free
-      const freeCharger = Object.entries(data.chargers).find(([_, c]) => c.status === "available");
+      const freeCharger = Object.entries(data.chargers).find(([id, c]) => {
+        if (c.status !== "available") return false;
+        // Don't assign if there's a booking starting soon
+        const upcoming = getActiveBooking(id);
+        return !upcoming;
+      });
+
       if (freeCharger && !data.claimWindow) {
         data.claimWindow = { userId, chargerId: freeCharger[0], expiresAt: Date.now() + CLAIM_WINDOW_MS };
         const chargerName = CHARGERS.find(c => c.id === freeCharger[0])?.name;
@@ -250,10 +392,11 @@ const server = http.createServer(async (req, res) => {
     try {
       const { userId, chargerId } = await parseBody(req);
       if (!userId || !chargerId) return sendJson(res, 400, { error: "userId and chargerId required" });
-      // Verify claim or charger is available
       const validClaim = data.claimWindow?.userId === userId && data.claimWindow?.chargerId === chargerId;
       const chargerFree = data.chargers[chargerId]?.status === "available";
-      if (!validClaim && !chargerFree) return sendJson(res, 403, { error: "Charger not available for you" });
+      // Also allow if user has an active booking on this charger
+      const activeBooking = data.bookings.find(b => b.userId === userId && b.chargerId === chargerId && b.status === "confirmed" && b.startTime <= Date.now() && b.endTime > Date.now());
+      if (!validClaim && !chargerFree && !activeBooking) return sendJson(res, 403, { error: "Charger not available for you" });
 
       data.chargers[chargerId] = { status: "in_use", userId, startTime: Date.now() };
       if (data.claimWindow?.userId === userId) data.claimWindow = null;
@@ -271,9 +414,7 @@ const server = http.createServer(async (req, res) => {
       if (!userId || !chargerId) return sendJson(res, 400, { error: "userId and chargerId required" });
       const charger = data.chargers[chargerId];
       if (!charger || charger.userId !== userId) return sendJson(res, 403, { error: "You're not charging here" });
-
       data.chargers[chargerId] = { status: "available", userId: null, startTime: null };
-      // End the session record
       const session = data.sessions.find(s => s.chargerId === chargerId && s.userId === userId && !s.endedAt);
       if (session) session.endedAt = Date.now();
       addNotification(userId, "Charging stopped. Thank you!", "info");
@@ -283,7 +424,57 @@ const server = http.createServer(async (req, res) => {
     } catch (e) { return sendJson(res, 500, { error: "Failed" }); }
   }
 
-  // ── Serve Static Files ──
+  // ── Booking Actions ──
+  if (pathname === "/api/book" && req.method === "POST") {
+    try {
+      const { userId, chargerId, startTime, endTime } = await parseBody(req);
+      if (!userId || !chargerId || !startTime || !endTime) return sendJson(res, 400, { error: "All fields required" });
+
+      const start = Number(startTime);
+      const end = Number(endTime);
+      const now = Date.now();
+      const durationHrs = (end - start) / (60 * 60 * 1000);
+
+      if (start < now - 60000) return sendJson(res, 400, { error: "Cannot book in the past" });
+      if (end <= start) return sendJson(res, 400, { error: "End time must be after start time" });
+      if (durationHrs > MAX_BOOKING_HOURS) return sendJson(res, 400, { error: `Maximum booking duration is ${MAX_BOOKING_HOURS} hours` });
+      if (durationHrs < 0.5) return sendJson(res, 400, { error: "Minimum booking duration is 30 minutes" });
+
+      // Check max 7 days ahead
+      if (start > now + 7 * 24 * 60 * 60 * 1000) return sendJson(res, 400, { error: "Cannot book more than 7 days in advance" });
+
+      // Check overlap
+      if (hasOverlap(chargerId, start, end, null)) return sendJson(res, 409, { error: "This time slot overlaps with an existing booking" });
+
+      // Check user doesn't have too many active bookings
+      const userBookings = getUserBookings(userId);
+      if (userBookings.length >= 2) return sendJson(res, 409, { error: "You can have a maximum of 2 active bookings" });
+
+      const booking = { id: uuid(), userId, chargerId, startTime: start, endTime: end, status: "confirmed", createdAt: now };
+      data.bookings.push(booking);
+
+      const chargerName = CHARGERS.find(c => c.id === chargerId)?.name;
+      const startStr = new Date(start).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      addNotification(userId, `Booking confirmed: ${chargerName} on ${startStr}`, "success");
+
+      saveData(); broadcastState();
+      return sendJson(res, 200, { message: "Booking confirmed", booking });
+    } catch (e) { return sendJson(res, 500, { error: "Booking failed" }); }
+  }
+
+  if (pathname === "/api/cancel-booking" && req.method === "POST") {
+    try {
+      const { userId, bookingId } = await parseBody(req);
+      const booking = data.bookings.find(b => b.id === bookingId && b.userId === userId);
+      if (!booking) return sendJson(res, 404, { error: "Booking not found" });
+      booking.status = "cancelled";
+      addNotification(userId, "Booking cancelled.", "info");
+      saveData(); broadcastState();
+      return sendJson(res, 200, { message: "Booking cancelled" });
+    } catch (e) { return sendJson(res, 500, { error: "Failed" }); }
+  }
+
+  // ── Static Files ──
   let filePath = pathname === "/" ? "/index.html" : pathname;
   filePath = path.join(__dirname, "public", filePath);
   const ext = path.extname(filePath);
